@@ -1,6 +1,7 @@
 name: belcourt tests
 
-# Runs the Belcourt spider/image-generator tests (belcourt/tests/) on pull
+# Runs the Belcourt spider/image-generator tests (belcourt/tests/) and the
+# Inky Frame device-script tests (belcourt/inky_frame_scripts/tests/) on pull
 # requests that touch belcourt/, so a change is checked before it merges. The daily run (actions.yml) runs the same tests before scraping.
 #
 # The tests are offline: they parse small inline HTML snippets and run
@@ -48,3 +49,10 @@ jobs:
 
       - name: run belcourt tests
         run: uv run python -m unittest discover -s belcourt/tests -v
+
+      # Host-side tests for the MicroPython code that runs on the Inky Frame
+      # (belcourt/inky_frame_scripts/). They stub out the hardware modules and
+      # check that every cycle ends in sleep_for() and that the boot log flags
+      # a run that never reached sleep. Standard library only.
+      - name: run inky frame tests
+        run: uv run python -m unittest discover -s belcourt/inky_frame_scripts/tests -v
